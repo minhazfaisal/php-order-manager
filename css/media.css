@@ -1,0 +1,2 @@
+/* Apply styles starting from medium devices and up to extra large devices */
+@media (width >=768px) and (width < 1280px) {}

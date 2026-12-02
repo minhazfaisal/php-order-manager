@@ -1,0 +1,61 @@
+/* css fonts start */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+/* common css start */
+:root {
+	--pop: "Poppins", sans-serif;
+	--wht: #ffffff;
+	--bry: #891443;
+}
+
+body {
+	font-family: var(--pop);
+	font-size: 16px;
+	font-weight: 400;
+	color: var(--wht);
+}
+
+.f_title {
+	margin: 20px 0 40px;
+}
+
+.logo {
+	width: 175px;
+}
+
+.f_h2 {}
+
+.form {
+	border: 1px solid var(--bry);
+	border-radius: 10px;
+	padding: 24px;
+}
+
+.form-field {
+	gap: 0;
+}
+
+.form-field label {
+	margin-bottom: 10px;
+}
+
+.form-field input {
+	margin-bottom: 20px;
+	border: 1px solid var(--wht);
+	border-radius: 10px;
+}
+
+.form-field button {
+	margin-top: 10px;
+
+	border: 1px solid var(--bry);
+	border-radius: 10px;
+	background-color: var(--bry);
+	font-family: var(--pop);
+	color: var(--wht)
+}
+
+.form-field button:hover {
+	background-color: var(--wht);
+	color: var(--bry)
+}

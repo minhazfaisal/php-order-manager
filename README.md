@@ -1,2 +1,2 @@
-# php-invoice-manager
-Invoice manager
+# php-order-manager
+Order manager

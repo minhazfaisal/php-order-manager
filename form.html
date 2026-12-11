@@ -13,75 +13,95 @@
 </head>
 <body>
 
-	<div class="container">
-		<div class="row justify-content-center">
-			<div class="lg:col-4">
-				<!-- title -->
-				<div class="f_title text-center">
-					<img src="images/sunberryLogo.png" class="img-fluid logo" alt="LOGO SUNBERRY">
-					<h2 class="f_h2">Order Form</h2>
+<section class="for_form">
+	<div class="page_wrapper">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="lg:col-3">
+					<!-- title -->
+					<div class="f_title text-center">
+						<img src="images/sunberry-logo.png" class="img-fluid logo" alt="LOGO SUNBERRY">
+						<h2 class="f_h2">Order Form</h2>
+					</div>
 				</div>
 			</div>
-		</div>
-		<div class="row">
-			<div class="lg:col-12">
-				<!-- form -->
-				<div class="form text-center">
-					<form action="" method="">
-						<div class="row ">
-							<!-- NAME -->
-							<div class="form-field lg:col-4">
-								<label for="c_name" class="form-label">CUSTOMER NAME</label>
-								<input type="text" class="form-control" id="c_name" required>
-							</div>
-							<!-- LOCATION -->
-							<div class="form-field lg:col-4">
-								<label for="loc" class="form-label">BRANCH LOCATION</label>
-								<input type="text" class="form-control" id="loc" required>
-							</div>
-							<!-- DATE -->
-							<div class="form-field lg:col-4">
-								<label for="d_date" class="form-label">DELIVERY DATE</label>
-								<input type="date" class="form-control" id="d_date" required>
-							</div>
-						</div>
-						<div class="row">
-							<!-- ITEM -->
-							<div class="form-field lg:col-6">
-								<label for="i_name" class="form-label">ITEM NAME</label>
-								<input type="text" class="form-control" id="i_name">
-							</div>
-							<!-- UNIT -->
-							<div class="form-field lg:col-3">
-								<label for="i_unit" class="form-label">UNIT</label>
-								<input type="text" class="form-control" id="i_unit">
-							</div>
-							<!-- QTY -->
-							<div class="form-field lg:col-3">
-								<label for="i_qty" class="form-label">QTY</label>
-								<input type="text" class="form-control" id="i_qty">
-							</div>
-						</div>
+			<div class="row">
+				<div class="lg:col-12">
+					<!-- form -->
+					<div class="form text-center">
+						<form action="" method="">
+							<div class="row ">
+								<!-- NAME -->
+								<div class="form-field lg:col-4">
+									<label for="c_name" class="form-label label">CUSTOMER NAME</label>
+									<input type="text" class="form-control" id="c_name" required>
+								</div>
+								<!-- LOCATION -->
+								<div class="form-field lg:col-4">
+									<label for="loc" class="form-label label">BRANCH LOCATION</label>
+									<input type="text" class="form-control" id="loc" required>
+								</div>
+								<!-- DATE -->
+								
 
-						<div class="row">
-							<!-- COMMENT -->
-							<div class="form-field lg:col-12">
-								<label for="i_comm" class="form-label">COMMENT</label>
-								<input type="text" class="form-control" id="i_comm">
+<div class="form-field lg:col-4">
+  <label for="o_date" class="form-label label">Order date</label>
+  <div class="form-control form-adorn max-w-100">
+    <input type="text" class="form-ghost" id="o_date" name="o_date" data-bs-toggle="datepicker" data-bs-toggle-element="#datepickerToggleButton" data-bs-show-on-focus="false" data-bs-locale="en-GB" aria-describedby="datepickerToggleHelp" autocomplete="off" placeholder="DD/MM/YYYY">
+    <button type="button" class="btn-icon" id="datepickerToggleButton" aria-label="Choose departure date">
+      <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+    </button>
+  </div>
+</div>
+
+
 							</div>
-						</div>
-						<div class="row ">
-							<div class="form-field lg:col-12">
-								<!-- SUBMIT -->
-								<button type="submit" class="btn btn-dark">SUBMIT ORDER</button>
+							<div class="row">
+								<!-- ITEM -->
+								<div class="form-field lg:col-6">
+									<label for="i_name" class="form-label label">ITEM NAME</label>
+									<input type="text" class="form-control" id="i_name">
+								</div>
+								<!-- UNIT -->
+								<div class="form-field lg:col-2">
+									<label for="i_unit" class="form-label label">UNIT</label>
+									<input type="text" class="form-control" id="i_unit">
+								</div>
+								<!-- QTY -->
+								<div class="form-field lg:col-2">
+									<label for="i_qty" class="form-label label">QTY</label>
+									<input type="text" class="form-control" id="i_qty">
+								</div>
+								<!-- add more -->
+								<div class="form-field lg:col-2">
+									<label for="a_item" class="form-label label">Add item</label>
+									<button type="button" class="btn btn-dark btn_add" id="a_item">+</button>
+									
+								</div>
 							</div>
-						</div>
-					</form>
+
+							<div class="row">
+								<!-- COMMENT -->
+								<div class="form-field lg:col-12">
+									<label for="i_comm" class="form-label label">COMMENT</label>
+									<textarea class="form-control t_area" id="i_comm" rows="2"></textarea>
+								</div>
+							</div>
+							<div class="row ">
+								<div class="form-field lg:col-12">
+									<!-- SUBMIT -->
+									<button type="submit" class="btn btn-dark btn_submit">SUBMIT ORDER</button>
+								</div>
+							</div>
+							<div class="l-tape"></div>
+						</form>
+					</div>
+					
 				</div>
 			</div>
 		</div>
 	</div>
-
+</section>
 	<!-- script start -->
 	<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
 		integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"

@@ -5,57 +5,115 @@
 :root {
 	--pop: "Poppins", sans-serif;
 	--wht: #ffffff;
+	--gra: #f7f7f3;
 	--bry: #891443;
+	--gre: #507745;
+	--bla: #202020;
+	--bob: rgb(137 20 67 / 30%);
+	--bog: rgb(80 119 69 / 30%);
+	--drb: #560626;
 }
-
 body {
 	font-family: var(--pop);
 	font-size: 16px;
 	font-weight: 400;
-	color: var(--wht);
+	color: var(--bla);
 }
-
+.for_form{}
+.page_wrapper {
+	min-height: 100vh;
+	background-color: var(--gra);
+	background-image: linear-gradient(#20202009 1px, #0000 1px), linear-gradient(90deg, #20202009 1px, #0000 1px);
+	background-position: -1px -1px;
+	background-size: 40px 40px;
+}
 .f_title {
-	margin: 20px 0 40px;
+	margin: 20px 0 0;
+	padding: 20px 0;
+	border: 1px solid var(--bob);
+	box-shadow: rgba(30, 30, 30, 0.5) 0px 18px 36px -18px, rgba(32, 32, 32, 0.09) 0px 0px 0px 1px inset;
+  border-radius: 12px;
 }
-
 .logo {
 	width: 175px;
 }
-
-.f_h2 {}
-
-.form {
-	border: 1px solid var(--bry);
-	border-radius: 10px;
-	padding: 24px;
+.f_h2 {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--gre);
 }
-
+.label{
+	color: var(--bla);
+}
+.form {
+	margin: 20px 0 30px;
+	padding: 54px 24px;
+	position: relative;
+	border: 1px solid var(--bob);
+	box-shadow: rgba(30, 30, 30, 0.5) 0px 18px 36px -18px, rgba(32, 32, 32, 0.09) 0px 0px 0px 1px inset;
+  border-radius: 12px;
+}
 .form-field {
 	gap: 0;
 }
-
 .form-field label {
-	margin-bottom: 10px;
+	margin-bottom: 6px;
 }
-
 .form-field input {
-	margin-bottom: 20px;
-	border: 1px solid var(--wht);
-	border-radius: 10px;
+	margin-bottom: 15px;
+	padding: 5px 17px;
+  border: 1px solid var(--bob);
+  border-radius: 12px;
+  background-color: transparent;
+	color: var(--bla);
+}
+.t_area{
+	margin-bottom: 15px;
+	padding: 5px 17px;
+	background-color: transparent;
+	border: 1px solid var(--bob);
+	border-radius: 12px;
+	color: var(--bla);
+}
+.form-field input:focus, .t_area:focus {
+	outline: none;
+	box-shadow: 0 0 2px var(--drb);
 }
 
-.form-field button {
-	margin-top: 10px;
+.btn_add{
+	margin-top: -17px;
+	width: 35px;
+  height: 35px;
+	border-radius: 12px;
+	background-color: var(--bry);
+	color: var(--wht);	
+}
 
-	border: 1px solid var(--bry);
-	border-radius: 10px;
+.btn_submit {
+	margin-top: 10px;
+	border-radius: 12px;
 	background-color: var(--bry);
 	font-family: var(--pop);
 	color: var(--wht)
 }
 
-.form-field button:hover {
-	background-color: var(--wht);
-	color: var(--bry)
+.btn_submit:hover, .btn_add:hover {
+	background-color: var(--drb);
+	color: var(--wht);
+}
+.l-tape{
+	background-color: #ffffff8c;
+	width: 140px;
+  height: 35px;
+  position: absolute;
+  top: -10px;
+  left: -55px;
+  right: auto;
+  transform: rotate(-38deg);
+	box-shadow: rgba(30, 30, 30, 0.35) 0px 3px 7px -3px;
+}
+.form-control:focus-within {
+    --bs-focus-ring-offset: 0;
+    outline: 0;
+    outline-offset: 0;
 }

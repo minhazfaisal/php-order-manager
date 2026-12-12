@@ -32,57 +32,47 @@
 						<form action="" method="">
 							<div class="row ">
 								<!-- NAME -->
-								<div class="form-field lg:col-4">
+								<div class="form-field lg:col-4 mb_15">
 									<label for="c_name" class="form-label label">CUSTOMER NAME</label>
 									<input type="text" class="form-control" id="c_name" required>
 								</div>
 								<!-- LOCATION -->
-								<div class="form-field lg:col-4">
+								<div class="form-field lg:col-4 mb_15">
 									<label for="loc" class="form-label label">BRANCH LOCATION</label>
 									<input type="text" class="form-control" id="loc" required>
 								</div>
 								<!-- DATE -->
-								
-
-<div class="form-field lg:col-4">
-  <label for="o_date" class="form-label label">Order date</label>
-  <div class="form-control form-adorn max-w-100">
-    <input type="text" class="form-ghost" id="o_date" name="o_date" data-bs-toggle="datepicker" data-bs-toggle-element="#datepickerToggleButton" data-bs-show-on-focus="false" data-bs-locale="en-GB" aria-describedby="datepickerToggleHelp" autocomplete="off" placeholder="DD/MM/YYYY">
-    <button type="button" class="btn-icon" id="datepickerToggleButton" aria-label="Choose departure date">
-      <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
-    </button>
-  </div>
-</div>
-
-
+								<div class="form-field lg:col-4 mb_15">
+									<label for="o_date" class="form-label label">ORDER DATE</label>
+									<input type="date" class="form-control" id="o_date" value="2026-02-24" required>
+								</div>
 							</div>
 							<div class="row">
 								<!-- ITEM -->
-								<div class="form-field lg:col-6">
-									<label for="i_name" class="form-label label">ITEM NAME</label>
-									<input type="text" class="form-control" id="i_name">
+								<div class="form-field lg:col-6 mb_15">
+									<label for="i1_name" class="form-label label">ITEM 1 NAME</label>
+									<input type="text" class="form-control" id="i1_name">
 								</div>
 								<!-- UNIT -->
-								<div class="form-field lg:col-2">
-									<label for="i_unit" class="form-label label">UNIT</label>
-									<input type="text" class="form-control" id="i_unit">
+								<div class="form-field lg:col-2 mb_15">
+									<label for="i1_unit" class="form-label label">UNIT</label>
+									<input type="text" class="form-control" id="i1_unit">
 								</div>
 								<!-- QTY -->
-								<div class="form-field lg:col-2">
-									<label for="i_qty" class="form-label label">QTY</label>
-									<input type="text" class="form-control" id="i_qty">
+								<div class="form-field lg:col-2 mb_15">
+									<label for="i1_qty" class="form-label label">QTY</label>
+									<input type="text" class="form-control" id="i1_qty">
 								</div>
 								<!-- add more -->
-								<div class="form-field lg:col-2">
+								<div class="form-field lg:col-2 mb_15">
 									<label for="a_item" class="form-label label">Add item</label>
 									<button type="button" class="btn btn-dark btn_add" id="a_item">+</button>
 									
 								</div>
 							</div>
-
 							<div class="row">
 								<!-- COMMENT -->
-								<div class="form-field lg:col-12">
+								<div class="form-field lg:col-12 mb_15">
 									<label for="i_comm" class="form-label label">COMMENT</label>
 									<textarea class="form-control t_area" id="i_comm" rows="2"></textarea>
 								</div>

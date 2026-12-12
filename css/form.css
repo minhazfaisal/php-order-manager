@@ -53,14 +53,17 @@ body {
 	box-shadow: rgba(30, 30, 30, 0.5) 0px 18px 36px -18px, rgba(32, 32, 32, 0.09) 0px 0px 0px 1px inset;
   border-radius: 12px;
 }
+.mb_15{
+	margin-bottom: 15px;
+}
 .form-field {
 	gap: 0;
 }
 .form-field label {
 	margin-bottom: 6px;
+	text-transform: uppercase;
 }
 .form-field input {
-	margin-bottom: 15px;
 	padding: 5px 17px;
   border: 1px solid var(--bob);
   border-radius: 12px;
@@ -79,24 +82,25 @@ body {
 	outline: none;
 	box-shadow: 0 0 2px var(--drb);
 }
-
+input[type="date"]::-webkit-calendar-picker-indicator {
+	/* color-scheme: red; */
+  cursor: pointer;
+	filter: brightness(0) saturate(100%) invert(14%) sepia(65%) saturate(3800%) hue-rotate(325deg) brightness(75%) contrast(95%);
+}
 .btn_add{
-	margin-top: -17px;
-	width: 35px;
-  height: 35px;
-	border-radius: 12px;
-	background-color: var(--bry);
+	width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background-color: var(--bry);
+  font-size: 18px;
 	color: var(--wht);	
 }
-
 .btn_submit {
-	margin-top: 10px;
 	border-radius: 12px;
 	background-color: var(--bry);
 	font-family: var(--pop);
 	color: var(--wht)
 }
-
 .btn_submit:hover, .btn_add:hover {
 	background-color: var(--drb);
 	color: var(--wht);

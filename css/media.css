@@ -1,2 +1,29 @@
-/* Apply styles starting from medium devices and up to extra large devices */
-@media (width >=768px) and (width < 1280px) {}
+/* Extra small devices (portrait phones, less than 576px) */
+@media (width < 576px) {
+  
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (width >=576px) and (width < 768px) {
+  
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (width >=768px) and (width < 1024px) {
+  
+}
+
+/* Large devices (desktops, 1024px and up) */
+@media (width >=1024px) and (width < 1280px) {
+  
+}
+
+/* Extra large devices (large desktops, 1280px and up) */
+@media (width >=1280px) and (width < 1536px) {
+  
+}
+
+/* Extra extra large devices (huge desktops, 1536px and up) */
+@media (width >=1536px) {
+  
+}

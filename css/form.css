@@ -10,7 +10,6 @@
 	--gre: #507745;
 	--bla: #202020;
 	--bob: rgb(137 20 67 / 30%);
-	/* --bog: rgb(80 119 69 / 30%); */
 	--drb: #560626;
 }
 body {
@@ -101,6 +100,10 @@ select, ::picker(select) {
 input[type="date"] {
   color-scheme: light;
 }
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+	filter: brightness(0) saturate(100%) invert(14%) sepia(65%) saturate(3800%) hue-rotate(325deg) brightness(75%) contrast(95%);
+}
 .t_area{
 	margin-bottom: 15px;
 	padding: 5px 17px;
@@ -112,11 +115,7 @@ input[type="date"] {
 	outline: none;
 	box-shadow: 0 0 2px var(--drb);
 }
-input[type="date"]::-webkit-calendar-picker-indicator {
-	/* color-scheme: red; */
-  cursor: pointer;
-	filter: brightness(0) saturate(100%) invert(14%) sepia(65%) saturate(3800%) hue-rotate(325deg) brightness(75%) contrast(95%);
-}
+
 .btn_add{
 	width: 38px;
   height: 38px;

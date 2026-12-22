@@ -7,9 +7,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const rows = container.querySelectorAll('.item-row');
 
     rows.forEach((row, idx) => {
+      const rowNumber = idx + 1;
       const isFirst = idx === 0;
-      const label = row.querySelector('.item-label');
-      if (label) label.textContent = `ITEM ${idx + 1} NAME`;
+
+      const nameLabel = row.querySelector('.item-label');
+      if (nameLabel) {
+        nameLabel.textContent = `ITEM ${rowNumber} NAME`;
+      }
+
+      const fields = [
+        {
+          control: row.querySelector('.item-name'),
+          label: row.querySelector('.item-label'),
+          prefix: 'i_name'
+        },
+        {
+          control: row.querySelector('.item-unit'),
+          label: row.querySelector('.item-unit-label'),
+          prefix: 'i_unit'
+        },
+        {
+          control: row.querySelector('.item-qty'),
+          label: row.querySelector('.item-qty-label'),
+          prefix: 'i_qty'
+        }
+      ];
+
+      fields.forEach((field) => {
+        if (!field.control || !field.label) return;
+
+        const id = `${field.prefix}_${rowNumber}`;
+        field.control.id = id;
+        field.label.htmlFor = id;
+      });
 
       const actionLabel = row.querySelector('.action-label');
       const actionsBox = row.querySelector('.row-actions');
@@ -18,13 +48,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isFirst) {
         if (actionLabel) actionLabel.textContent = 'ADD ITEM';
         actionsBox.innerHTML = `
-          <button type="button" class="btn btn_add br_12 add-item-btn" aria-label="Add item">+</button>
+          <button type="button" class="btn btn_add br_12 add-item-btn"
+            aria-label="Add item">+</button>
         `;
       } else {
         if (actionLabel) actionLabel.textContent = 'ADD / REMOVE ITEM';
         actionsBox.innerHTML = `
-          <button type="button" class="btn btn_add br_12 add-item-btn" aria-label="Add item">+</button>
-          <button type="button" class="btn btn_remove br_12 remove-item-btn" aria-label="Remove item">−</button>
+          <button type="button" class="btn btn_add br_12 add-item-btn"
+            aria-label="Add item">+</button>
+          <button type="button" class="btn btn_remove br_12 remove-item-btn"
+            aria-label="Remove item">−</button>
         `;
       }
     });

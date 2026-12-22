@@ -55,22 +55,49 @@
 								
 										<!-- ITEM -->
 										<div class="form-field lg:col-6 mb_15">
-											<label for="i_name" class="form-label label item-label">ITEM 1 NAME</label>
-											<input type="text" name="i_name[]" class="form-control br_12 item-name" id="i_name" placeholder="Item's Name" required>
-										</div>
-										<!-- UNIT -->
-										<div class="form-field lg:col-2 mb_15">
-											<label for="i_unit" class="form-label label">UNIT</label>
-											<select id="i_unit" name="i_unit[]" class="form-control br_12 item-unit">
-												<option value="KG" selected>KG</option>
-          							<option value="PKT">PKT</option>
-											</select>
-										</div>
-										<!-- QTY -->
-										<div class="form-field lg:col-2 mb_15">
-											<label for="i_qty" class="form-label label">QTY</label>
-											<input type="number" name="i_qty[]" class="form-control br_12 item-qty" id="i_qty" min="1" placeholder="2" required>
-										</div>
+    <label for="i_name_1" class="form-label label item-label">
+        ITEM 1 NAME
+    </label>
+    <input
+        type="text"
+        name="i_name[]"
+        class="form-control br_12 item-name"
+        id="i_name_1"
+        placeholder="Item's Name"
+        required
+    >
+</div>
+
+<!-- UNIT -->
+<div class="form-field lg:col-2 mb_15">
+    <label for="i_unit_1" class="form-label label item-unit-label">
+        UNIT
+    </label>
+    <select
+        id="i_unit_1"
+        name="i_unit[]"
+        class="form-control br_12 item-unit"
+    >
+        <option value="KG" selected>KG</option>
+        <option value="PKT">PKT</option>
+    </select>
+</div>
+
+<!-- QTY -->
+<div class="form-field lg:col-2 mb_15">
+    <label for="i_qty_1" class="form-label label item-qty-label">
+        QTY
+    </label>
+    <input
+        type="number"
+        name="i_qty[]"
+        class="form-control br_12 item-qty"
+        id="i_qty_1"
+        min="1"
+        placeholder="2"
+        required
+    >
+</div>
 										<!-- add more -->
 										<div class="form-field lg:col-2 mb_15">
 											<label for="add-item-btn" class="form-label label action-label">Add item</label>

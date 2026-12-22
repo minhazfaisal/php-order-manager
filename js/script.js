@@ -1,87 +1,72 @@
-/**
- * Modern Glassmorphism Form Interactions
- * Bootstrap 6 JS Integration
- */
+// add or remove item
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Password Visibility Toggle
-  const passwordInput = document.getElementById('password');
-  const toggleBtn = document.getElementById('togglePassword');
-  const eyeIcon = document.getElementById('eyeIcon');
-  const eyeOffIcon = document.getElementById('eyeOffIcon');
+  const container = document.getElementById('items-container');
+  if (!container) return;
 
-  if (toggleBtn && passwordInput) {
-    toggleBtn.addEventListener('click', () => {
-      const isPassword = passwordInput.getAttribute('type') === 'password';
-      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
-      eyeIcon.classList.toggle('d-none', !isPassword);
-      eyeOffIcon.classList.toggle('d-none', isPassword);
-      passwordInput.focus();
-    });
-  }
+  function syncRows() {
+    const rows = container.querySelectorAll('.item-row');
 
-  // 2. Interactive 3D Card Tilt Effect on Mouse Move (Desktop / Fine Pointer)
-  const card = document.getElementById('glassCard');
-  const wrapper = document.getElementById('glassWrapper');
+    rows.forEach((row, idx) => {
+      const isFirst = idx === 0;
+      const label = row.querySelector('.item-label');
+      if (label) label.textContent = `ITEM ${idx + 1} NAME`;
 
-  if (card && wrapper && window.matchMedia('(pointer: fine)').matches) {
-    wrapper.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const actionLabel = row.querySelector('.action-label');
+      const actionsBox = row.querySelector('.row-actions');
+      if (!actionsBox) return;
 
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -6;
-      const rotateY = ((x - centerX) / centerX) * 6;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
-    });
-
-    wrapper.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    });
-  }
-
-  // 3. Form Submission with Bootstrap 6 Validation & Toast API
-  const loginForm = document.getElementById('loginForm');
-  const submitBtn = document.getElementById('submitBtn');
-  const toastEl = document.getElementById('loginToast');
-
-  if (loginForm && submitBtn && toastEl) {
-    loginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      // Bootstrap Native Form Validation
-      if (!loginForm.checkValidity()) {
-        e.stopPropagation();
-        loginForm.classList.add('was-validated');
-        return;
+      if (isFirst) {
+        if (actionLabel) actionLabel.textContent = 'ADD ITEM';
+        actionsBox.innerHTML = `
+          <button type="button" class="btn btn_add br_12 add-item-btn" aria-label="Add item">+</button>
+        `;
+      } else {
+        if (actionLabel) actionLabel.textContent = 'ADD / REMOVE ITEM';
+        actionsBox.innerHTML = `
+          <button type="button" class="btn btn_add br_12 add-item-btn" aria-label="Add item">+</button>
+          <button type="button" class="btn btn_remove br_12 remove-item-btn" aria-label="Remove item">−</button>
+        `;
       }
-
-      loginForm.classList.remove('was-validated');
-
-      // Submit Button Loading State
-      const originalText = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Authenticating...';
-      submitBtn.style.opacity = '0.8';
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
-        submitBtn.style.opacity = '1';
-
-        // Trigger Bootstrap Toast instance
-        if (window.bootstrap && window.bootstrap.Toast) {
-          const toast = window.bootstrap.Toast.getOrCreateInstance(toastEl);
-          toast.show();
-        } else {
-          // Fallback if Toast API is loading
-          toastEl.classList.add('show');
-          setTimeout(() => toastEl.classList.remove('show'), 4000);
-        }
-      }, 1200);
     });
   }
+
+  container.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('.add-item-btn');
+    if (addBtn) {
+      e.preventDefault();
+      const currentRow = addBtn.closest('.item-row');
+      const templateRow = container.querySelector('.item-row');
+      if (!currentRow || !templateRow) return;
+
+      const clone = templateRow.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+
+      const nameInput = clone.querySelector('.item-name');
+      const unitSelect = clone.querySelector('.item-unit');
+      const qtyInput = clone.querySelector('.item-qty');
+
+      if (nameInput) nameInput.value = '';
+      if (unitSelect) unitSelect.selectedIndex = 0;
+      if (qtyInput) qtyInput.value = '1';
+
+      currentRow.insertAdjacentElement('afterend', clone);
+      syncRows();
+      return;
+    }
+
+    const removeBtn = e.target.closest('.remove-item-btn');
+    if (removeBtn) {
+      e.preventDefault();
+      const rows = container.querySelectorAll('.item-row');
+      if (rows.length > 1) {
+        removeBtn.closest('.item-row')?.remove();
+        syncRows();
+      }
+    }
+  });
+
+  syncRows();
 });
+
+

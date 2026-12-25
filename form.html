@@ -9,7 +9,7 @@
 	<!-- css links -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
 		integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-	<link rel="stylesheet" href="css/form.css">
+	<link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/media.css">
 </head>
 <body>
@@ -30,23 +30,29 @@
 				<div class="lg:col-12">
 					<!-- form -->
 					<div class="form text-center br_12">
-						<form action="" method="">
+						<form action="" method=""  data-bs-validate="valid" novalidate>
 							<div class="row g_lr">
 								<!-- NAME -->
-								<div class="form-field md:col-4 sm:col col-12 mb_15">
+								<div class="form-field sm:col-6 col-12 mb_15">
 									<label for="ic_name" class="form-label label">CUSTOMER NAME</label>
 									<input type="text" name="ic_name" class="form-control br_12" id="ic_name" placeholder="John Doe" required>
+									<div class="valid-feedback">Looks good.</div>
+      						<div class="invalid-feedback">Name is required</div>
 								</div>
 								<!-- LOCATION -->
-								<div class="form-field md:col-4 sm:col col-12 mb_15">
+								<div class="form-field sm:col-6 col-12 mb_15">
 									<label for="ic_loc" class="form-label label">BRANCH LOCATION</label>
 									<input type="text" name="ic_loc" class="form-control br_12" id="ic_loc" placeholder="New York" required>
+									<div class="valid-feedback">Looks good.</div>
+      						<div class="invalid-feedback">Location is required</div>
 								</div>
 								<!-- DATE -->
-								<div class="form-field md:col-4 sm:col-5 col-12 mb_15">
+								<!-- <div class="form-field md:col-4 sm:col-5 col-12 mb_15">
 									<label for="io_date" class="form-label label">ORDER DATE</label>
 									<input type="date" name="io_date" class="form-control br_12" id="io_date" value="2026-12-30" required>
-								</div>
+									<div class="valid-feedback">Looks good.</div>
+      						<div class="invalid-feedback">Date is required</div>
+								</div> -->
 							</div>
 							<!-- item, unit, qty -->
 							<div class="items-container" id="items-container">
@@ -62,6 +68,8 @@
 													type="text" name="i_name[]"
 													class="form-control br_12 item-name" id="i_name_1"
 													placeholder="Item's Name" required>
+													<div class="valid-feedback">Looks good.</div>
+      										<div class="invalid-feedback">Item name is required</div>
 										</div>
 
 										<!-- UNIT -->
@@ -71,10 +79,13 @@
 												</label>
 												<select
 														id="i_unit_1" name="i_unit[]"
-														class="form-control br_12 item-unit">
-														<option value="KG" selected>KG</option>
+														class="form-control br_12 item-unit" required>
+														<option value="" selected disabled>...</option>
+														<option value="KG">KG</option>
 														<option value="PKT">PKT</option>
 												</select>
+												<div class="valid-feedback">Looks good.</div>
+      									<div class="invalid-feedback">Unit is required</div>
 										</div>
 
 										<!-- QTY -->
@@ -86,6 +97,8 @@
 														type="number" name="i_qty[]"
 														class="form-control br_12 item-qty" id="i_qty_1"
 														min="1" placeholder="2" required>
+												<div class="valid-feedback">Looks good.</div>
+      									<div class="invalid-feedback">Unit is required</div>
 										</div>
 										<!-- add more -->
 										<div class="form-field md:col-2 sm:col-4 col-6 mb_15">
@@ -126,6 +139,6 @@
 	<script src="js/script.js"></script>
 	<script>
 	
-</script>
+	</script>
 </body>
 </html>

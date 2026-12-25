@@ -1,21 +1,98 @@
 /* Extra small devices (portrait phones, less than 576px) */
 @media (width < 576px) {
-  
+  .logo {
+    width: 155px;
+  }
+  .f_h2 {
+    font-size: 1.2rem;
+  }
+  .form {
+    padding: 30px 15px;
+  }
+  .mb_15 {
+    margin-bottom: 10px;
+  }
+  .g_lr {
+    gap: 7px;
+  }
+  .form-field label {
+    font-size: .7rem;
+  }
+  .form-field input, .form-field select {
+    padding: 3px 10px;
+    height: 30px;
+    min-height: 30px;
+  }
+  .btn_add, .btn_remove {
+    width: 25px;
+    height: 25px;
+    min-height: 25px;
+  }
 }
 
 /* Small devices (landscape phones, 576px and up) */
 @media (width >=576px) and (width < 768px) {
-  
+  .logo {
+    width: 155px;
+  }
+  .f_h2 {
+    font-size: 1.2rem;
+  }
+  .form {
+    padding: 30px 15px;
+  }
+  .mb_15 {
+    margin-bottom: 10px;
+  }
+  .g_lr {
+    gap: 7px;
+  }
+  .form-field label {
+    font-size: .8rem;
+  }
+  .form-field input, .form-field select {
+    padding: 3px 10px;
+    height: 30px;
+    min-height: 30px;
+  }
+  .btn_add, .btn_remove {
+    width: 25px;
+    height: 25px;
+    min-height: 25px;
+  }
 }
 
 /* Medium devices (tablets, 768px and up) */
 @media (width >=768px) and (width < 1024px) {
-  
+  .form {
+    padding: 30px 15px;
+  }
+  .mb_15 {
+    margin-bottom: 10px;
+  }
+  .g_lr {
+    gap: 7px;
+  }
+  .form-field label {
+    font-size: .8rem;
+  }
+  .form-field input, .form-field select {
+    padding: 3px 10px;
+    height: 30px;
+    min-height: 30px;
+  }
+  .btn_add, .btn_remove {
+    width: 25px;
+    height: 25px;
+    min-height: 25px;
+  }
 }
 
 /* Large devices (desktops, 1024px and up) */
 @media (width >=1024px) and (width < 1280px) {
-  
+  .form-field label {
+    font-size: .8rem;
+  }
 }
 
 /* Extra large devices (large desktops, 1280px and up) */

@@ -15,11 +15,14 @@
 body {
 	background-color: var(--wht);
 	font-family: var(--pop);
-	font-size: 16px;
+	font-size: 1rem;
 	font-weight: 400;
 	color: var(--bla);
 }
 .for_form{}
+.g_lr{
+	gap: 10px;
+}
 .page_wrapper {
 	min-height: 100vh;
 	background-color: var(--gra);
@@ -40,12 +43,13 @@ body {
 	width: 175px;
 }
 .f_h2 {
-  font-size: 30px;
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--gre);
 }
 .label{
 	color: var(--bla);
+	text-align: left;
 }
 .form {
 	margin: 20px 0 30px;
@@ -122,7 +126,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 	width: 38px;
   height: 38px;
   background-color: var(--bry);
-  font-size: 18px;
+  font-size: 1rem;
 	color: var(--wht);	
 }
 .btn_submit {

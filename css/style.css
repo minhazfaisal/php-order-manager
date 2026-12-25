@@ -1,304 +1,169 @@
-/* ==========================================================================
-   Essential Glassmorphism Effects & Fine-Tuned Spacing
-   ========================================================================== */
+/* css fonts start */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
 
+/* common css start */
 :root {
-	--glass-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-	--glass-border: rgba(255, 255, 255, 0.18);
-	--glass-border-light: rgba(255, 255, 255, 0.32);
-	--glass-input-bg: rgba(255, 255, 255, 0.06);
-	--blur: 24px;
+	--pop: "Poppins", sans-serif;
+	--wht: #ffffff;
+	--gra: #f7f7f3;
+	--bry: #891443;
+	--gre: #507745;
+	--bla: #202020;
+	--bob: rgb(137 20 67 / 30%);
+	--drb: #560626;
 }
-
 body {
-	background-color: #090a16 !important;
-	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-	margin: 0;
-	padding: 1.5rem;
+	background-color: var(--wht);
+	font-family: var(--pop);
+	font-size: 1rem;
+	font-weight: 400;
+	color: var(--bla);
 }
-
-/* 1. Ambient Background Orbs */
-.bg-canvas {
-	position: fixed;
-	inset: 0;
-	z-index: 0;
-	pointer-events: none;
-	background: radial-gradient(circle at 50% 10%, #151833 0%, #080914 80%);
+.for_form{}
+.g_lr{
+	gap: 10px;
 }
-
-.orb {
-	position: absolute;
-	border-radius: 50%;
-	filter: blur(80px);
-	opacity: 0.75;
-	animation: floatOrb 14s ease-in-out infinite alternate;
+.page_wrapper {
+	min-height: 100vh;
+	background-color: var(--gra);
+	background-image: linear-gradient(#20202009 1px, #0000 1px), linear-gradient(90deg, #20202009 1px, #0000 1px);
+	background-position: -1px -1px;
+	background-size: 40px 40px;
 }
-
-.orb-1 {
-	width: 420px;
-	height: 420px;
-	background: linear-gradient(135deg, #6366f1, #3b82f6);
-	top: -100px;
-	left: -80px;
+.f_title {
+	margin: 20px 0 0;
+	padding: 20px 0;
+	border: 1px solid var(--bob);
+	box-shadow: rgba(30, 30, 30, 0.5) 0px 18px 36px -18px, rgba(32, 32, 32, 0.09) 0px 0px 0px 1px inset;
 }
-
-.orb-2 {
-	width: 480px;
-	height: 480px;
-	background: linear-gradient(135deg, #ec4899, #8b5cf6);
-	bottom: -120px;
-	right: -100px;
-	animation-duration: 18s;
-	animation-delay: -5s;
+.br_12{
+	border-radius: 12px;
 }
-
-.orb-3 {
-	width: 300px;
-	height: 300px;
-	background: linear-gradient(135deg, #06b6d4, #10b981);
-	top: 45%;
-	left: 55%;
-	transform: translate(-50%, -50%);
-	opacity: 0.45;
-	animation-duration: 22s;
-	animation-delay: -9s;
+.logo {
+	width: 175px;
 }
-
-@keyframes floatOrb {
-	0% {
-		transform: translate(0, 0) scale(1);
-	}
-
-	50% {
-		transform: translate(40px, -50px) scale(1.08);
-	}
-
-	100% {
-		transform: translate(-30px, 40px) scale(0.95);
-	}
+.f_h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gre);
 }
-
-/* 2. Glassmorphic Card Container & Custom Spacing */
-.glass-wrapper {
+.label{
+	color: var(--bla);
+	text-align: left;
+}
+.form {
+	margin: 20px 0 30px;
+	padding: 54px 24px;
 	position: relative;
-	z-index: 1;
-	width: 100%;
-	max-width: 460px;
-	perspective: 1000px;
+	border: 1px solid var(--bob);
+	box-shadow: rgba(30, 30, 30, 0.5) 0px 18px 36px -18px, rgba(32, 32, 32, 0.09) 0px 0px 0px 1px inset;
+}
+.mb_15{
+	margin-bottom: 15px;
+}
+.form-field {
+	gap: 0;
+}
+.form-field label {
+	margin-bottom: 6px;
+	text-transform: uppercase;
+}
+.form-field input {
+	padding: 5px 17px;
+  border: 1px solid var(--bob);
+  background-color: transparent;
+	color: var(--bla);
+}
+.form-field select {
+	padding: 5px 17px;
+	border: 1px solid var(--bob);
+	background-color: transparent;
+	color: var(--bla);
 }
 
-.glass-card {
-	background: var(--glass-card-bg);
-	backdrop-filter: blur(var(--blur));
-	-webkit-backdrop-filter: blur(var(--blur));
-	border: 1px solid var(--glass-border);
-	border-top-color: var(--glass-border-light);
-	border-left-color: var(--glass-border-light);
-	border-radius: 28px;
-	padding: 2.75rem 2.5rem;
-	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-	transition: transform 0.25s ease, box-shadow 0.25s ease;
-	will-change: transform;
+.form-field select option {
+  background-color: var(--wht);
+  color: var(--bla);
+	padding: 5px;
 }
-
-@media (max-width: 480px) {
-	.glass-card {
-		padding: 2.25rem 1.6rem;
-		border-radius: 22px;
-	}
+.form-field select option:hover {
+  background-color: var(--bry);
+	color: var(--wht);
 }
-
-/* 3. Header Spacing */
-.form-header {
-	margin-bottom: 2rem;
+select, ::picker(select) {
+  appearance: base-select;
 }
-
-.glass-badge {
-	width: 56px;
-	height: 56px;
-	margin: 0 auto 1.25rem;
-	background: rgba(255, 255, 255, 0.1);
-	border: 1px solid var(--glass-border-light);
-	backdrop-filter: blur(10px);
-	-webkit-backdrop-filter: blur(10px);
+::picker(select) {
+	margin: 5px 0 0;
+  border: 1px solid var(--bob);
+  border-radius: 12px;
 }
-
-.form-header-title {
-	margin-bottom: 0.35rem;
-	letter-spacing: -0.02em;
+::picker-icon{
+	display: none;
 }
-
-.form-header-subtitle {
-	margin-bottom: 0;
+input[type="date"] {
+  color-scheme: light;
 }
-
-/* 4. Form Fields & Input Spacing */
-.form-group-custom {
-	margin-bottom: 1.35rem;
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+	filter: brightness(0) saturate(100%) invert(14%) sepia(65%) saturate(3800%) hue-rotate(325deg) brightness(75%) contrast(95%);
 }
-
-.form-label-custom {
-	display: block;
-	margin-bottom: 0.5rem;
-	letter-spacing: 0.01em;
+.t_area{
+	margin-bottom: 15px;
+	padding: 5px 17px;
+	background-color: transparent;
+	border: 1px solid var(--bob);
+	color: var(--bla);
 }
-
-.input-icon {
-	position: absolute;
-	left: 1.1rem;
-	top: 50%;
-	transform: translateY(-50%);
-	pointer-events: none;
-	z-index: 5;
+.form-field input:focus, .t_area:focus, select:focus {
+	outline: none;
+	box-shadow: 0 0 2px var(--drb);
 }
-
-.glass-input {
-	padding: 0.95rem 1rem 0.95rem 3rem !important;
-	background-color: var(--glass-input-bg) !important;
-	border: 1px solid var(--glass-border) !important;
-	border-radius: 14px !important;
-	color: #ffffff !important;
-	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
+.row-actions{
+	text-align: left;
 }
-
-.glass-input.has-toggle {
-	padding-right: 3.1rem !important;
+.btn_add, .btn_remove{
+	width: 38px;
+  height: 38px;
+  background-color: var(--bry);
+  font-size: 1rem;
+	color: var(--wht);	
 }
-
-.glass-input:focus {
-	background-color: rgba(255, 255, 255, 0.12) !important;
-	border-color: #818cf8 !important;
-	box-shadow: 0 0 0 0.25rem rgba(129, 140, 248, 0.25) !important;
+.btn_submit {
+	background-color: var(--bry);
+	font-family: var(--pop);
+	color: var(--wht)
 }
-
-.glass-input::placeholder {
-	color: rgba(255, 255, 255, 0.4) !important;
+.btn_submit:hover, .btn_add:hover, .btn_remove:hover {
+	background-color: var(--drb);
+	color: var(--wht);
 }
-
-/* Bootstrap Validation Glows */
-.was-validated .glass-input:invalid {
-	border-color: #f87171 !important;
-	box-shadow: 0 0 0 0.25rem rgba(248, 113, 113, 0.25) !important;
+.l-tape{
+	background-color: #ffffff8c;
+	width: 140px;
+  height: 35px;
+  position: absolute;
+  top: -10px;
+  left: -55px;
+  right: auto;
+  transform: rotate(-38deg);
+	box-shadow: rgba(30, 30, 30, 0.35) 0px 3px 7px -3px;
 }
-
-.was-validated .glass-input:valid {
-	border-color: #34d399 !important;
-	box-shadow: 0 0 0 0.25rem rgba(52, 211, 153, 0.2) !important;
+.form-control:focus-within {
+    --bs-focus-ring-offset: 0;
+    outline: 0;
+    outline-offset: 0;
 }
-
-.toggle-password {
-	position: absolute;
-	right: 0.85rem;
-	top: 50%;
-	transform: translateY(-50%);
-	background: transparent;
-	border: none;
-	z-index: 5;
-	cursor: pointer;
-	padding: 0.35rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 8px;
-	transition: background-color 0.2s ease, color 0.2s ease;
+input::placeholder,
+textarea::placeholder {
+  /* color: #888888; */
+  /* opacity: 1;  */
+	/* background-color: transparent; */
+	/* color: var(--bla); */
 }
-
-.toggle-password:hover {
-	background-color: rgba(255, 255, 255, 0.1);
-	color: #ffffff !important;
+::-webkit-inner-spin-button {
+	display: none;
 }
-
-/* 5. Remember Me & Forgot Password Options */
-.form-options-custom {
-	margin: 1.25rem 0 1.75rem;
-}
-
-.form-check-input:checked {
-	background-color: #6366f1 !important;
-	border-color: #8b5cf6 !important;
-	box-shadow: 0 0 10px rgba(99, 102, 241, 0.5) !important;
-}
-
-/* 6. Primary Button */
-.submit-btn-custom {
-	padding: 0.95rem !important;
-	border-radius: 14px !important;
-}
-
-.btn-glass-gradient {
-	background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
-	background-size: 200% 200%;
-	border: 1px solid rgba(255, 255, 255, 0.25);
-	box-shadow: 0 10px 25px -4px rgba(99, 102, 241, 0.5);
-	transition: all 0.3s ease;
-	position: relative;
-	overflow: hidden;
-}
-
-.btn-glass-gradient:hover {
-	background-position: 100% 100%;
-	box-shadow: 0 14px 30px -4px rgba(236, 72, 153, 0.5);
-	transform: translateY(-2px);
-}
-
-.btn-glass-gradient:active {
-	transform: translateY(0);
-}
-
-/* 7. Alert Spacing */
-.alert-custom {
-	margin-top: 1rem;
-	padding: 0.75rem 1rem !important;
-	border-radius: 12px !important;
-}
-
-/* 8. Divider Spacing */
-.divider-custom {
-	margin: 1.85rem 0;
-}
-
-.divider-custom span {
-	padding: 0 0.85rem;
-}
-
-/* 9. Social Buttons Spacing */
-.social-auth-grid {
-	gap: 0.85rem;
-	margin-bottom: 1.85rem;
-}
-
-.btn-glass-social {
-	padding: 0.75rem !important;
-	border-radius: 12px !important;
-	background-color: var(--glass-input-bg) !important;
-	border: 1px solid var(--glass-border) !important;
-	backdrop-filter: blur(10px);
-	-webkit-backdrop-filter: blur(10px);
-	transition: all 0.2s ease;
-}
-
-.btn-glass-social:hover {
-	background-color: rgba(255, 255, 255, 0.14) !important;
-	border-color: rgba(255, 255, 255, 0.35) !important;
-	transform: translateY(-2px);
-}
-
-/* 10. Footer Spacing */
-.card-footer-custom {
-	margin-top: 1.85rem;
-}
-
-.card-footer-custom a {
-	margin-left: 0.35rem;
-}
-
-
-/* 10. Footer Spacing */
-.card-footer-custom {
-	margin-top: 1.85rem;
-}
-
-.card-footer-custom a {
-	margin-left: 0.35rem;
+.valid-feedback, .invalid-feedback{
+	text-align: left;
 }

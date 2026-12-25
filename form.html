@@ -34,15 +34,15 @@
 							<div class="row g_lr">
 								<!-- NAME -->
 								<div class="form-field sm:col-6 col-12 mb_15">
-									<label for="ic_name" class="form-label label">CUSTOMER NAME</label>
-									<input type="text" name="ic_name" class="form-control br_12" id="ic_name" placeholder="John Doe" required>
+									<label for="c_name" class="form-label label">CUSTOMER NAME</label>
+									<input type="text" name="c_name" class="form-control br_12" id="c_name" placeholder="John Doe" required>
 									<div class="valid-feedback">Looks good.</div>
       						<div class="invalid-feedback">Name is required</div>
 								</div>
 								<!-- LOCATION -->
 								<div class="form-field sm:col-6 col-12 mb_15">
-									<label for="ic_loc" class="form-label label">BRANCH LOCATION</label>
-									<input type="text" name="ic_loc" class="form-control br_12" id="ic_loc" placeholder="New York" required>
+									<label for="b_loc" class="form-label label">BRANCH LOCATION</label>
+									<input type="text" name="b_loc" class="form-control br_12" id="b_loc" placeholder="New York" required>
 									<div class="valid-feedback">Looks good.</div>
       						<div class="invalid-feedback">Location is required</div>
 								</div>
@@ -61,12 +61,12 @@
 								
 										<!-- ITEM -->
 										<div class="form-field md:col-6 sm:col-12 col-12 mb_15">
-											<label for="i_name_1" class="form-label label item-label">
+											<label for="i_name" class="form-label label item-label">
 													ITEM 1 NAME
 											</label>
 											<input
 													type="text" name="i_name[]"
-													class="form-control br_12 item-name" id="i_name_1"
+													class="form-control br_12 item-name" id="i_name"
 													placeholder="Item's Name" required>
 													<div class="valid-feedback">Looks good.</div>
       										<div class="invalid-feedback">Item name is required</div>
@@ -74,11 +74,11 @@
 
 										<!-- UNIT -->
 										<div class="form-field md:col-2 sm:col-4 col mb_15">
-												<label for="i_unit_1" class="form-label label item-unit-label">
+												<label for="i_unit" class="form-label label item-unit-label">
 														UNIT
 												</label>
 												<select
-														id="i_unit_1" name="i_unit[]"
+														id="i_unit" name="i_unit[]"
 														class="form-control br_12 item-unit" required>
 														<option value="" selected disabled>...</option>
 														<option value="KG">KG</option>
@@ -90,12 +90,12 @@
 
 										<!-- QTY -->
 										<div class="form-field md:col-2 sm:col-4 col mb_15">
-												<label for="i_qty_1" class="form-label label item-qty-label">
+												<label for="i_qty" class="form-label label item-qty-label">
 														QTY
 												</label>
 												<input
 														type="number" name="i_qty[]"
-														class="form-control br_12 item-qty" id="i_qty_1"
+														class="form-control br_12 item-qty" id="i_qty"
 														min="1" placeholder="2" required>
 												<div class="valid-feedback">Looks good.</div>
       									<div class="invalid-feedback">Unit is required</div>

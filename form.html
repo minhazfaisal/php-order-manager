@@ -18,7 +18,7 @@
 	<div class="page_wrapper">
 		<div class="container">
 			<div class="row justify-content-center">
-				<div class="lg:col-3">
+				<div class="lg:col-3 sm:col-6">
 					<!-- title -->
 					<div class="f_title text-center br_12">
 						<img src="images/sunberry-logo.png" class="img-fluid logo" alt="LOGO SUNBERRY">
@@ -31,94 +31,83 @@
 					<!-- form -->
 					<div class="form text-center br_12">
 						<form action="" method="">
-							<div class="row ">
+							<div class="row g_lr">
 								<!-- NAME -->
-								<div class="form-field lg:col-4 mb_15">
+								<div class="form-field md:col-4 sm:col col-12 mb_15">
 									<label for="ic_name" class="form-label label">CUSTOMER NAME</label>
 									<input type="text" name="ic_name" class="form-control br_12" id="ic_name" placeholder="John Doe" required>
 								</div>
 								<!-- LOCATION -->
-								<div class="form-field lg:col-4 mb_15">
+								<div class="form-field md:col-4 sm:col col-12 mb_15">
 									<label for="ic_loc" class="form-label label">BRANCH LOCATION</label>
 									<input type="text" name="ic_loc" class="form-control br_12" id="ic_loc" placeholder="New York" required>
 								</div>
 								<!-- DATE -->
-								<div class="form-field lg:col-4 mb_15">
+								<div class="form-field md:col-4 sm:col-5 col-12 mb_15">
 									<label for="io_date" class="form-label label">ORDER DATE</label>
 									<input type="date" name="io_date" class="form-control br_12" id="io_date" value="2026-12-30" required>
 								</div>
 							</div>
-
+							<!-- item, unit, qty -->
 							<div class="items-container" id="items-container">
-							<div class="item-row">
-							<div class="row">
+								<div class="item-row">
+									<div class="row g_lr">
 								
 										<!-- ITEM -->
-										<div class="form-field lg:col-6 mb_15">
-    <label for="i_name_1" class="form-label label item-label">
-        ITEM 1 NAME
-    </label>
-    <input
-        type="text"
-        name="i_name[]"
-        class="form-control br_12 item-name"
-        id="i_name_1"
-        placeholder="Item's Name"
-        required
-    >
-</div>
+										<div class="form-field md:col-6 sm:col-12 col-12 mb_15">
+											<label for="i_name_1" class="form-label label item-label">
+													ITEM 1 NAME
+											</label>
+											<input
+													type="text" name="i_name[]"
+													class="form-control br_12 item-name" id="i_name_1"
+													placeholder="Item's Name" required>
+										</div>
 
-<!-- UNIT -->
-<div class="form-field lg:col-2 mb_15">
-    <label for="i_unit_1" class="form-label label item-unit-label">
-        UNIT
-    </label>
-    <select
-        id="i_unit_1"
-        name="i_unit[]"
-        class="form-control br_12 item-unit"
-    >
-        <option value="KG" selected>KG</option>
-        <option value="PKT">PKT</option>
-    </select>
-</div>
+										<!-- UNIT -->
+										<div class="form-field md:col-2 sm:col-4 col mb_15">
+												<label for="i_unit_1" class="form-label label item-unit-label">
+														UNIT
+												</label>
+												<select
+														id="i_unit_1" name="i_unit[]"
+														class="form-control br_12 item-unit">
+														<option value="KG" selected>KG</option>
+														<option value="PKT">PKT</option>
+												</select>
+										</div>
 
-<!-- QTY -->
-<div class="form-field lg:col-2 mb_15">
-    <label for="i_qty_1" class="form-label label item-qty-label">
-        QTY
-    </label>
-    <input
-        type="number"
-        name="i_qty[]"
-        class="form-control br_12 item-qty"
-        id="i_qty_1"
-        min="1"
-        placeholder="2"
-        required
-    >
-</div>
+										<!-- QTY -->
+										<div class="form-field md:col-2 sm:col-4 col mb_15">
+												<label for="i_qty_1" class="form-label label item-qty-label">
+														QTY
+												</label>
+												<input
+														type="number" name="i_qty[]"
+														class="form-control br_12 item-qty" id="i_qty_1"
+														min="1" placeholder="2" required>
+										</div>
 										<!-- add more -->
-										<div class="form-field lg:col-2 mb_15">
-											<label for="add-item-btn" class="form-label label action-label">Add item</label>
+										<div class="form-field md:col-2 sm:col-4 col-6 mb_15">
+											<label class="form-label label action-label">Add item</label>
 											<div class="row-actions">
 												<button type="button" class="btn btn_add br_12 add-item-btn" >+</button>
 											</div>
 										</div>
 									
-							</div>
-							</div>
+									</div>
+								</div>
 							</div>
 
-							<div class="row">
+							<div class="row g_lr">
 								<!-- COMMENT -->
-								<div class="form-field lg:col-12 mb_15">
+								<div class="form-field md:col-12 mb_15">
 									<label for="i_comm" class="form-label label">COMMENT</label>
 									<textarea class="form-control t_area br_12" name="i_comm" id="i_comm" rows="2" placeholder="Enter any comments here..."></textarea>
 								</div>
 							</div>
-							<div class="row ">
-								<div class="form-field lg:col-12">
+							<div class="row g_lr">
+								<div class="form-field md:col-12">
 									<!-- SUBMIT -->
 									<button type="submit" name="i_submit" class="btn btn_submit br_12">SUBMIT ORDER</button>
 								</div>

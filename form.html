@@ -35,7 +35,7 @@
 							<form action="po.php" method="post" data-bs-validate="valid" novalidate>
 								<div class="row g_lr">
 									<!-- NAME -->
-									<div class="form-field sm:col-6 col-12 mb_15">
+									<div class="form-field sm:col-4 col-12 mb_15">
 										<label for="c_name" class="form-label label">CUSTOMER NAME</label>
 										<input type="text" name="c_name" class="form-control br_12" id="c_name" placeholder="John Doe"
 											required>
@@ -43,20 +43,19 @@
 										<div class="invalid-feedback">Name is required</div>
 									</div>
 									<!-- LOCATION -->
-									<div class="form-field sm:col-6 col-12 mb_15">
+									<div class="form-field sm:col-4 col-12 mb_15">
 										<label for="b_loc" class="form-label label">BRANCH LOCATION</label>
-										<input type="text" name="b_loc" class="form-control br_12" id="b_loc" placeholder="New York"
-											required>
+										<input type="text" name="b_loc" class="form-control br_12" id="b_loc" placeholder="New York" required>
 										<div class="valid-feedback">Looks good.</div>
 										<div class="invalid-feedback">Location is required</div>
 									</div>
-									<!-- DATE -->
-									<!-- <div class="form-field md:col-4 sm:col-5 col-12 mb_15">
-									<label for="io_date" class="form-label label">ORDER DATE</label>
-									<input type="date" name="io_date" class="form-control br_12" id="io_date" value="2026-12-30" required>
-									<div class="valid-feedback">Looks good.</div>
-      						<div class="invalid-feedback">Date is required</div>
-								</div> -->
+									<!-- PHONE -->
+									<div class="form-field sm:col-4 col-12 mb_15">
+										<label for="c_phone" class="form-label label">Phone Number</label>
+										<input type="tel" name="c_phone" class="form-control br_12" id="c_phone" placeholder="880 1671238545" required>
+										<div class="valid-feedback">Looks good.</div>
+										<div class="invalid-feedback">Phone number is required</div>
+								</div>
 								</div>
 								<!-- item, unit, qty -->
 								<div class="items-container" id="items-container">
@@ -138,9 +137,7 @@
 		integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
 		crossorigin="anonymous"></script>
 	<script src="js/script.js"></script>
-	<script>
 
-	</script>
 </body>
 
 </html>

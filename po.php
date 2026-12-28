@@ -14,6 +14,7 @@ $result = "";
 if (isset($_POST['i_submit'])) {
     $customer = $conn->real_escape_string(trim($_POST['c_name'] ?? ''));
     $branch   = $conn->real_escape_string(trim($_POST['b_loc'] ?? ''));
+    $phone    = $conn->real_escape_string(trim($_POST['c_phone'] ?? ''));
     $comment  = $conn->real_escape_string(trim($_POST['i_comm'] ?? ''));
 
     $names = $_POST['i_name'] ?? [];
@@ -23,8 +24,8 @@ if (isset($_POST['i_submit'])) {
     $conn->begin_transaction();
 
     // 1. Parent table (`customer`)
-    $cusSql = "INSERT INTO customer (c_name, b_loc, comment)
-                 VALUES ('$customer', '$branch', '$comment')";
+    $cusSql = "INSERT INTO customer (c_name, b_loc, c_phone, comment)
+                 VALUES ('$customer', '$branch', '$phone', '$comment')";
 
     if (!$conn->query($cusSql)) {
         $error = $conn->error;
@@ -57,28 +58,64 @@ if (isset($_POST['i_submit'])) {
     }
 
     $conn->commit();
-    $result = "<h2 id='result' class='text-success'>Data inserted successfully</h2>";
+    $result = "<h2 id='result'>Data inserted successfully</h2>";
 }
 
 ?>
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Order Result</title>
-</head>
-<body>
-    <main>
-        <?php echo $result; ?>
-    </main>
 
-    <?php if ($result !== '') { ?>
-        <script>
-            setTimeout(function () {
-                window.location.href = 'form.html';
-            }, 3000);
-        </script>
-    <?php } ?>
+<head>
+  <!-- meta -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHP</title>
+  <link rel="icon" href="images/sunberryfav1.png" type="image/x-icon">
+  <!-- css links -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/media.css">
+</head>
+
+<body>
+
+  <section class="for_form">
+    <div class="page_wrapper">
+      <div class="row justify-content-center">
+        <div class="lg:col-3 sm:col-6">
+          <!-- title -->
+          <div class="f_title text-center br_12">
+            <img src="images/sunberry-logo.png" class="img-fluid logo" alt="LOGO SUNBERRY">
+            <h2 class="f_h2">Order Form</h2>
+          </div>
+        </div>
+      </div>
+			<div class="row">
+				<div class="lg:col-12">
+					<div class="text-center po_result">
+						<?php echo $result; ?>
+						<?php echo "<h3>Redirecting to form page.</h3>"; ?>
+					</div>
+				</div>
+			</div>
+    </div>
+  </section>
+
+
+  <?php if ($result !== '') { ?>
+  <script>
+  setTimeout(function () {
+      window.location.href = 'form.html';
+  }, 5000);
+  </script>
+  <?php } ?>
+  <!-- js links -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous">
+  </script>
+  <script src="js/script.js"></script>
+
 </body>
+
 </html>

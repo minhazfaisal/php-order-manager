@@ -1,3 +1,19 @@
+<?php
+
+// db connection
+include "../db.php";
+
+// select sql - customer, order_items
+$c_selectsql = "SELECT customer.c_name, customer.b_loc, customer.c_phone, customer.c_date, customer.d_date, customer.status, customer.comment, order_items.i_name, order_items.i_unit, order_items.i_qty, order_items.id
+FROM customer, order_items
+WHERE customer.id = order_items.c_id
+ORDER BY order_items.id ASC";
+
+$r_sql = $conn -> query( $c_selectsql );
+
+// echo $r_sql -> num_rows;
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -92,11 +108,7 @@
             <li class="breadcrumb-item"><a href="admin.php">Dashboard</a></li>
             <li class="breadcrumb-item active">View Orders</li>
           </ol>
-          <div class="card mb-4">
-            <div class="card-body">
-              
-            </div>
-          </div>
+
           <div class="card mb-4">
             <div class="card-header">
               <i class="fas fa-table me-1"></i>
@@ -107,34 +119,60 @@
                 <thead>
                   <tr>
                     <th>Name</th>
-                    <th>Position</th>
-                    <th>Office</th>
-                    <th>Age</th>
-                    <th>Start date</th>
-                    <th>Salary</th>
+                    <th>Branch Location</th>
+                    <th>Phone Number</th>
+                    <th>Order Date</th>
+                    <th>Delivery Date</th>
+                    <th>Status</th>
+                    <th>Comment</th>
+                    <th>Item's Name</th>
+                    <th>Unit</th>
+                    <th>Qty</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tfoot>
                   <tr>
                     <th>Name</th>
-                    <th>Position</th>
-                    <th>Office</th>
-                    <th>Age</th>
-                    <th>Start date</th>
-                    <th>Salary</th>
+                    <th>Branch Location</th>
+                    <th>Phone Number</th>
+                    <th>Order Date</th>
+                    <th>Delivery Date</th>
+                    <th>Status</th>
+                    <th>Comment</th>
+                    <th>Item's Name</th>
+                    <th>Unit</th>
+                    <th>Qty</th>
+                    <th>Action</th>
                   </tr>
                 </tfoot>
                 <tbody>
-                  
+                  <?php if( $r_sql -> num_rows > 0 ){ ?>
+                  <?php while( $final = $r_sql -> fetch_assoc() ){ ?>
                   <tr>
-                    <td>Donna Snider</td>
-                    <td>Customer Support</td>
-                    <td>New York</td>
-                    <td>27</td>
-                    <td>2011/01/25</td>
-                    <td>$112,000</td>
+                    <td><?php echo $final['c_name']; ?></td>
+                    <td><?php echo $final['b_loc']; ?></td>
+                    <td><?php echo $final['c_phone']; ?></td>
+                    <td><?php echo $final['c_date']; ?></td>
+                    <td><?php echo $final['d_date']; ?></td>
+                    <td><?php echo $final['status']; ?></td>
+                    <td><?php echo $final['comment']; ?></td>
+                    <td><?php echo $final['i_name']; ?></td>
+                    <td><?php echo $final['i_unit']; ?></td>
+                    <td><?php echo $final['i_qty']; ?></td>
+                    <td>
+                      <a href="edit_order.php?id=<?php echo $final['id']; ?>" class="btn btn-sm btn-primary">Edit</a>
+                      <a href="d_orders.php?id=<?php echo $final['id']; ?>" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
                   </tr>
-
+                  <?php } ?>
+                  <?php }else{ ?>
+                  <tr>
+                    <td colspan="11" class="text-center">
+                      <h3>No orders found.</h3>
+                    </td>
+                  </tr>
+                  <?php } ?>
                 </tbody>
               </table>
             </div>

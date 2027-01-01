@@ -4,10 +4,10 @@
 include "../db.php";
 
 // select sql - customer, order_items
-$c_selectsql = "SELECT customer.c_name, customer.b_loc, customer.c_phone, customer.c_date, customer.d_date, customer.status, customer.comment, order_items.i_name, order_items.i_unit, order_items.i_qty, order_items.id
+$c_selectsql = "SELECT customer.c_name, customer.b_loc, customer.c_phone, customer.c_date, customer.d_date, customer.status, customer.comment, order_items.i_name, order_items.i_unit, order_items.i_qty, order_items.ord_id
 FROM customer, order_items
-WHERE customer.id = order_items.c_id
-ORDER BY order_items.id ASC";
+WHERE customer.cus_id = order_items.c_id
+ORDER BY order_items.ord_id ASC";
 
 $r_sql = $conn -> query( $c_selectsql );
 
@@ -153,7 +153,7 @@ $r_sql = $conn -> query( $c_selectsql );
                     <td><?php echo $final['c_name']; ?></td>
                     <td><?php echo $final['b_loc']; ?></td>
                     <td><?php echo $final['c_phone']; ?></td>
-                    <td><?php echo $final['c_date']; ?></td>
+                    <td><?php echo date('Y-m-d h:i A', strtotime($final['c_date'])); ?></td>
                     <td><?php echo $final['d_date']; ?></td>
                     <td><?php echo $final['status']; ?></td>
                     <td><?php echo $final['comment']; ?></td>
@@ -161,8 +161,8 @@ $r_sql = $conn -> query( $c_selectsql );
                     <td><?php echo $final['i_unit']; ?></td>
                     <td><?php echo $final['i_qty']; ?></td>
                     <td>
-                      <a href="edit_order.php?id=<?php echo $final['id']; ?>" class="btn btn-sm btn-primary">Edit</a>
-                      <a href="d_orders.php?id=<?php echo $final['id']; ?>" class="btn btn-sm btn-danger">Delete</a>
+                      <a href="e_orders.php?id=<?php echo $final['ord_id']; ?>">Edit</a>
+                      <a href="d_orders.php?id=<?php echo $final['ord_id']; ?>">Delete</a>
                     </td>
                   </tr>
                   <?php } ?>

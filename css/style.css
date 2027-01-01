@@ -181,3 +181,7 @@ textarea::placeholder {
 	font-weight: 500;
 	color: var(--bla);
 }
+/* edit form */
+.e_form{
+  margin: 0;
+}
